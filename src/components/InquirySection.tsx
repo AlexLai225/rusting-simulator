@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { TrialResult, InquiryQuestion, Language } from '../types';
 import {
   getInquiryQuestions,
@@ -58,7 +58,11 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
 
   const t = translations[lang];
   const isZh = lang === 'zh';
-  const questions: InquiryQuestion[] = getInquiryQuestions(lang);
+  const questions: InquiryQuestion[] = useMemo(() => {
+    const order = ['q1_reactants', 'q2_temp_rate', 'q3_ph', 'q4_temp'];
+    const raw = getInquiryQuestions(lang);
+    return [...raw].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }, [lang]);
   const question: InquiryQuestion = questions[currentQuestionIndex] || questions[0];
   const selectedTrials = trials.filter((tr) => selectedTrialIds.includes(tr.id));
   const isUnlocked = trials.length >= requiredTrialsCount || overrideUnlock;
@@ -204,8 +208,8 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
   const isSubmitDisabled =
     question.questionType === 'reactants-input'
       ? !reactantsConditions.trim() || !reactantsExplanation.trim()
-      : question.questionType === 'claim-with-collision-theory'
-      ? !selectedOptionId || !collisionTheoryExplanation.trim()
+      : question.questionType === 'temperature-explanation' || question.questionType === 'claim-with-collision-theory'
+      ? !selectedOptionId || !(temperatureExplanation || collisionTheoryExplanation).trim()
       : !selectedOptionId;
 
   return (
@@ -240,6 +244,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                   key={q.id}
                   id={`btn-question-tab-${idx}`}
                   type="button"
+                  title={q.title}
                   onClick={() => handleSwitchQuestion(idx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     isActive
@@ -297,10 +302,16 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
             id="question-prompt-box"
             className="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-1.5"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider text-cyan-400 uppercase">
-                {t.questionOf(currentQuestionIndex + 1, questions.length)}
-              </span>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold tracking-wider text-cyan-400 uppercase">
+                  {t.questionOf(currentQuestionIndex + 1, questions.length)}
+                </span>
+                <span className="text-slate-600">•</span>
+                <span className="text-xs font-semibold text-slate-300">
+                  {question.title}
+                </span>
+              </div>
               <span className="text-xs text-slate-400 font-medium">
                 {isZh ? `需要 ≥ ${question.minEvidenceRows} 組實驗數據` : `Requires ≥ ${question.minEvidenceRows} Evidence Rows`}
               </span>
@@ -761,7 +772,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                         <strong className="text-cyan-400 block">
                           {isZh ? '科學標準答案與原理解析：' : 'Scientific Model Answer & Reasoning:'}
                         </strong>
-                        {question.id === 'q3_reactants' ? (
+                        {question.id === 'q1_reactants' || question.questionType === 'reactants-input' ? (
                           <p className="text-slate-300 leading-relaxed text-xs">
                             {isZh ? (
                               <>
@@ -785,27 +796,27 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                               </>
                             )}
                           </p>
-                        ) : question.id === 'q4_temp' ? (
+                        ) : question.id === 'q2_temp_rate' ? (
                           <p className="text-slate-300 leading-relaxed text-xs">
                             {isZh ? (
                               <>
-                                根據<strong>碰撞理論</strong>，化學反應速率取決於具備大於或等於活化能 (Ea) 的有效碰撞頻率：
-                                <br />
-                                1. 升高溫度增加了反應物粒子的平均動能，粒子運動速度加快；
-                                <br />
-                                2. 粒子之間的碰撞頻率增加；
-                                <br />
-                                3. 擁有足夠能量 (≥ 活化能) 發生化學反應的有效碰撞比例大幅增加，因此鐵的氧化與銹蝕速率急劇加快。
+                                在水和氧氣存在下，提高溫度會加快鐵氧化反應的速率。實驗數據顯示，當溫度由 25°C 升高至 45°C 時，鐵的銹蝕速率顯著加快。
                               </>
                             ) : (
                               <>
-                                According to <strong>Collision Theory</strong>, reaction rates depend on the frequency of effective collisions possessing energy equal to or greater than the activation energy (Ea):
-                                <br />
-                                1. Higher temperature increases the average kinetic energy of reactant particles, causing them to move faster.
-                                <br />
-                                2. Particles collide more frequently per unit time (increased collision frequency).
-                                <br />
-                                3. An exponentially higher fraction of colliding particles have kinetic energy ≥ activation energy, drastically multiplying the rate of effective chemical collisions and accelerating iron oxidation.
+                                In the presence of water and oxygen, increasing the temperature speeds up the oxidation reaction of iron. Experimental data demonstrates that raising temperature from 25°C to 45°C significantly increases the rusting rate.
+                              </>
+                            )}
+                          </p>
+                        ) : question.id === 'q3_ph' || question.variableFocus === 'pH' ? (
+                          <p className="text-slate-300 leading-relaxed text-xs">
+                            {isZh ? (
+                              <>
+                                酸性溶液 (pH 3) 提供高濃度氫離子 (H⁺)，加速陰極還原反應並阻止鐵表面形成保護膜，使銹蝕速率大幅上升；相反，鹼性溶液 (pH 12) 促使鐵表面形成不溶性氫氧化物鈍化保護層，強烈抑制銹蝕。
+                              </>
+                            ) : (
+                              <>
+                                Acidic conditions (pH 3) provide abundant hydrogen ions (H⁺) that accelerate cathodic reduction and prevent protective oxide passivation, significantly accelerating rusting. In contrast, alkaline conditions (pH 12) induce an insoluble hydroxide passivation film that strongly inhibits corrosion.
                               </>
                             )}
                           </p>
@@ -813,11 +824,11 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                           <p className="text-slate-300 leading-relaxed text-xs">
                             {isZh ? (
                               <>
-                                鐵的腐蝕是一個電化學氧化還原過程。水中溶解氧充當陰極電子接收體；酸性環境 (pH 3) 提供大量 H⁺ 離子，加速電子轉移並防止表面生成保護性氧化膜；高溫則大幅增加分子碰撞頻率與反應速率。
+                                當溫度升高時，生成鐵銹的質量增加較大，因為銹蝕變得更加嚴重。在相同實驗時間內，較高溫度下的金屬鐵被氧化成更多水合氧化鐵(III)。
                               </>
                             ) : (
                               <>
-                                Corrosion of iron is an electrochemical redox process. Dissolved oxygen acts as the cathodic electron acceptor. Acidic pH provides abundant H⁺ ions which accelerate electron exchange and prevent protective oxide passivation, while higher temperatures exponentially increase molecular collision frequency and reaction rate via Arrhenius kinetics.
+                                When the temperature increases, the mass increase is greater as the rusting becomes more serious. Over the same duration, metallic iron is oxidized into more hydrated iron(III) oxide at higher temperatures.
                               </>
                             )}
                           </p>

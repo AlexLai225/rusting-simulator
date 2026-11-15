@@ -119,46 +119,47 @@ export function getInquiryQuestions(lang: Language = 'en'): InquiryQuestion[] {
   if (lang === 'zh') {
     return [
       {
-        id: 'q1_primary',
-        title: '主要科學結論',
-        prompt: '在以下哪種條件組合下，鐵的銹蝕速率會最快？',
+        id: 'q1_reactants',
+        title: '銹蝕的必要條件',
+        prompt: '根據你的實驗數據，鐵發生銹蝕需要甚麼必要條件？簡略解釋為何需要這些條件。',
+        minEvidenceRows: 3,
+        variableFocus: 'reactants',
+        questionType: 'reactants-input',
+      },
+      {
+        id: 'q2_temp_rate',
+        title: '溫度對銹蝕速率的影響',
+        prompt: '在水和氧氣存在的情況下，溫度如何影響鐵的銹蝕速率？',
         minEvidenceRows: 2,
-        variableFocus: 'all',
+        variableFocus: 'temperature',
         questionType: 'multiple-choice',
         options: [
           {
-            id: 'opt_1_1',
-            text: '較低溫度、存在氧氣及鹼性條件',
-            isCorrect: false,
-            explanation:
-              '不正確。鹼性條件使鐵表面生成緻密的保護性氫氧化物/氧化物鈍化層，且較低溫度下粒子平均動能較小，銹蝕非常緩慢。',
-          },
-          {
-            id: 'opt_1_2',
-            text: '較高溫度、欠缺水分或欠缺氧氣',
-            isCorrect: false,
-            explanation:
-              '不正確。水和氧氣是銹蝕的兩個必要條件。若欠缺水分或欠缺氧氣，鐵的銹蝕速率均為 0.0 mg/day。',
-          },
-          {
-            id: 'opt_1_3',
-            text: '較高溫度、同時存在水與氧氣，以及酸性條件',
+            id: 'opt_tr_1',
+            text: '當溫度升高時，鐵的銹蝕速率加快。',
             isCorrect: true,
             explanation:
-              '正確！銹蝕是電化學氧化還原過程。高溫增加粒子碰撞頻率與能量，水與氧氣是必需的反應條件，而酸性條件 (H⁺) 能加快 Fe²⁺ 離子生成並阻止表面鈍化。',
+              '正確！在水和氧氣存在下，提高溫度會加快鐵氧化反應的速率，使銹蝕速率顯著上升。',
           },
           {
-            id: 'opt_1_4',
-            text: '較低溫度、欠缺氧氣及中性條件',
+            id: 'opt_tr_2',
+            text: '當溫度升高時，鐵的銹蝕速率減慢。',
             isCorrect: false,
             explanation:
-              '不正確。在沒有氧氣或水分的情況下，不論溫度與 pH 為何，鐵的銹蝕速率均為 0.0 mg/day。',
+              '不正確。溫度升高會加快化學反應速率，加劇銹蝕，而非使銹蝕減慢。',
+          },
+          {
+            id: 'opt_tr_3',
+            text: '溫度對鐵的銹蝕速率沒有影響。',
+            isCorrect: false,
+            explanation:
+              '不正確。實驗數據顯示，溫度由 25°C 升高至 45°C 時，銹蝕速率有明顯增加。',
           },
         ],
       },
       {
-        id: 'q2_ph',
-        title: '溶液酸鹼度 (pH) 的影響',
+        id: 'q3_ph',
+        title: '溶液酸鹼度 (pH) 對銹蝕速率的影響',
         prompt: '在有水及氧氣存在的情況下，溶液酸鹼度 (pH) 如何影響鐵的銹蝕速率？',
         minEvidenceRows: 3,
         variableFocus: 'pH',
@@ -188,17 +189,9 @@ export function getInquiryQuestions(lang: Language = 'en'): InquiryQuestion[] {
         ],
       },
       {
-        id: 'q3_reactants',
-        title: '銹蝕的必要條件 (反應物)',
-        prompt: '根據你的實驗數據，鐵發生銹蝕需要甚麼必要條件？簡略解釋為何需要這些條件。',
-        minEvidenceRows: 3,
-        variableFocus: 'reactants',
-        questionType: 'reactants-input',
-      },
-      {
         id: 'q4_temp',
-        title: '溫度的影響',
-        prompt: '在水和氧氣存在且 pH 保持不變的情況下，提高溫度會有甚麼影響？',
+        title: '從實驗結果說明溫度對銹蝕速率的影響',
+        prompt: '在水和氧氣存在且 pH 保持不變的情況下，從實驗結果來看，溫度如何影響鐵的銹蝕速率？',
         minEvidenceRows: 2,
         variableFocus: 'temperature',
         questionType: 'temperature-explanation',
@@ -229,50 +222,51 @@ export function getInquiryQuestions(lang: Language = 'en'): InquiryQuestion[] {
     ];
   }
 
-  // English fallback
+  // English (fixed canonical order: 1. Essential conditions, 2. Temperature rate, 3. pH rate, 4. Temperature via experimental results)
   return [
     {
-      id: 'q1_primary',
-      title: 'Primary Scientific Conclusion',
-      prompt: 'The rate of rusting will be faster under...',
+      id: 'q1_reactants',
+      title: 'Essential Conditions for Rusting',
+      prompt: 'Based on your trials, what are the essential conditions required for rusting? Explain briefly why they are needed.',
+      minEvidenceRows: 3,
+      variableFocus: 'reactants',
+      questionType: 'reactants-input',
+    },
+    {
+      id: 'q2_temp_rate',
+      title: 'Effect of Temperature on Rate of Rusting',
+      prompt: 'When water and oxygen are present, how does temperature affect the rate of iron rusting?',
       minEvidenceRows: 2,
-      variableFocus: 'all',
+      variableFocus: 'temperature',
       questionType: 'multiple-choice',
       options: [
         {
-          id: 'opt_1_1',
-          text: 'Lower temperature, presence of oxygen, and alkaline condition',
-          isCorrect: false,
-          explanation:
-            'Incorrect. Alkaline pH creates a passivating protective hydroxide layer on iron, and lower temperature decreases molecular kinetic energy, leading to very slow rusting.',
-        },
-        {
-          id: 'opt_1_2',
-          text: 'Higher temperature, absence of water or absence of oxygen',
-          isCorrect: false,
-          explanation:
-            'Incorrect. Both water and oxygen are essential conditions. If either water or oxygen is absent, iron cannot rust (0.0 mg/day).',
-        },
-        {
-          id: 'opt_1_3',
-          text: 'Higher temperature, presence of both water and oxygen, and acidic condition',
+          id: 'opt_tr_1',
+          text: 'When the temperature increases, the rate of rusting becomes faster.',
           isCorrect: true,
           explanation:
-            'Correct! Rusting is an electrochemical oxidation reaction. Higher temperature increases kinetic collision rates, both water and oxygen are mandatory reactants, and acidic condition accelerates redox reaction by preventing protective passivation.',
+            'Correct! In the presence of water and oxygen, increasing the temperature speeds up the oxidation reaction of iron, significantly increasing the rate of rusting.',
         },
         {
-          id: 'opt_1_4',
-          text: 'Lower temperature, absence of oxygen, and neutral condition',
+          id: 'opt_tr_2',
+          text: 'When the temperature increases, the rate of rusting becomes slower.',
           isCorrect: false,
           explanation:
-            'Incorrect. When oxygen or water is absent, the rate of rusting is 0.0 mg/day regardless of pH and temperature.',
+            'Incorrect. Increasing the temperature accelerates chemical reaction rates; it does not decrease the rate of rusting.',
+        },
+        {
+          id: 'opt_tr_3',
+          text: 'Temperature has no effect on the rate of iron rusting.',
+          isCorrect: false,
+          explanation:
+            'Incorrect. Experimental data demonstrates that raising the temperature from 25°C to 45°C significantly increases the rusting rate.',
         },
       ],
     },
     {
-      id: 'q2_ph',
-      title: 'Effect of Solution pH',
-      prompt: 'When water and oxygen are present, how does solution pH influence the corrosion rate of iron?',
+      id: 'q3_ph',
+      title: 'Effect of pH on Rate of Rusting',
+      prompt: 'When water and oxygen are present, how does solution pH influence the rate of iron rusting?',
       minEvidenceRows: 3,
       variableFocus: 'pH',
       questionType: 'multiple-choice',
@@ -301,17 +295,9 @@ export function getInquiryQuestions(lang: Language = 'en'): InquiryQuestion[] {
       ],
     },
     {
-      id: 'q3_reactants',
-      title: 'Requirement of Reactants',
-      prompt: 'Based on your trials, what are the essential conditions required for rusting? Explain briefly why they are needed.',
-      minEvidenceRows: 3,
-      variableFocus: 'reactants',
-      questionType: 'reactants-input',
-    },
-    {
       id: 'q4_temp',
-      title: 'Effect of Temperature',
-      prompt: 'When water and oxygen are present and pH is constant, what is the effect of increasing temperature?',
+      title: 'Effect of Temperature (Experimental Results)',
+      prompt: 'When water and oxygen are present and pH is constant, how does temperature affect the rate of rusting in terms of experimental results?',
       minEvidenceRows: 2,
       variableFocus: 'temperature',
       questionType: 'temperature-explanation',
@@ -778,11 +764,18 @@ export function validateEvidence(
     const minTemp = Math.min(...temps);
     const maxTemp = Math.max(...temps);
 
+    const successMessage =
+      question.questionType === 'temperature-explanation'
+        ? isZh
+          ? `有效的對照證據：在相同 pH ${matchedPH} 下對比 ${minTemp}°C 與 ${maxTemp}°C，證明當溫度升高時，生成鐵銹質量增加較大，銹蝕變得更加嚴重。`
+          : `Valid controlled evidence: Comparing ${minTemp}°C vs ${maxTemp}°C at constant pH ${matchedPH} proves that when temperature increases, the mass increase is greater as rusting becomes more serious.`
+        : isZh
+        ? `有效的對照證據：在相同 pH ${matchedPH} 下對比 ${minTemp}°C 與 ${maxTemp}°C，證明當溫度升高時，鐵的銹蝕速率顯著加快。`
+        : `Valid controlled evidence: Comparing ${minTemp}°C vs ${maxTemp}°C at constant pH ${matchedPH} proves that when temperature increases, the rusting rate becomes faster.`;
+
     return {
       isValid: true,
-      message: isZh
-        ? `有效的對照證據：在相同 pH ${matchedPH} 下對比 ${minTemp}°C 與 ${maxTemp}°C，證明當溫度升高時，生成鐵銹質量增加較大，銹蝕變得更加嚴重。`
-        : `Valid controlled evidence: Comparing ${minTemp}°C vs ${maxTemp}°C at constant pH ${matchedPH} proves that when temperature increases, the mass increase is greater as rusting becomes more serious.`,
+      message: successMessage,
       comparisonDetails,
     };
   }

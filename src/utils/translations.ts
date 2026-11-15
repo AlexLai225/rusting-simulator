@@ -152,7 +152,7 @@ export interface TranslationDictionary {
 export const translations: Record<Language, TranslationDictionary> = {
   en: {
     appTitle: 'Rusting Rate Investigation Lab',
-    appSubtitle: 'Electrochemical redox modeling • Independent variables: Temp, Water, pH, O₂',
+    appSubtitle: 'Independent variables: Temp, Water, pH, O₂',
     versionBadge: 'v2.4 SIMULATION',
     scientificGuide: 'Scientific Guide',
     switchLangText: '繁體中文',
@@ -290,7 +290,7 @@ export const translations: Record<Language, TranslationDictionary> = {
   },
   zh: {
     appTitle: '鐵銹蝕速率探究實驗室',
-    appSubtitle: '電化學氧化還原模型 • 自變量：溫度、水 (H₂O)、酸鹼度 (pH)、氧氣 (O₂)',
+    appSubtitle: '自變量：溫度、水 (H₂O)、酸鹼度 (pH)、氧氣 (O₂)',
     versionBadge: 'v2.4 實驗模擬',
     scientificGuide: '科學指南',
     switchLangText: 'English',

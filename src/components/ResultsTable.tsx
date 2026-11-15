@@ -188,7 +188,6 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
             <tr className="bg-slate-950 text-slate-300 border-b border-slate-800 font-semibold tracking-wider uppercase text-[11px]">
               <th className="py-3 px-3 w-16 text-center">{t.colEvidence}</th>
               <th className="py-3 px-3">{t.colTrial}</th>
-              <th className="py-3 px-3">{t.colTime}</th>
               <th className="py-3 px-3">{t.colTemp}</th>
               <th className="py-3 px-3">{t.colWater}</th>
               <th className="py-3 px-3">{t.colPh}</th>
@@ -202,7 +201,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
           <tbody className="divide-y divide-slate-800/80">
             {trials.length === 0 ? (
               <tr>
-                <td colSpan={11} className="py-10 text-center text-slate-500">
+                <td colSpan={10} className="py-10 text-center text-slate-500">
                   <p className="text-sm font-medium">{t.noTrialsYet}</p>
                 </td>
               </tr>
@@ -254,11 +253,6 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                     {/* Trial # */}
                     <td className="py-3 px-3 font-mono font-bold text-slate-100">
                       #{trial.trialNumber}
-                    </td>
-
-                    {/* Timestamp */}
-                    <td className="py-3 px-3 text-slate-400 font-mono text-[11px]">
-                      {trial.timestamp}
                     </td>
 
                     {/* Temperature */}
