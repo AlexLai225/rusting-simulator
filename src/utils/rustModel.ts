@@ -10,10 +10,8 @@ export function calculateRustResults(config: ExperimentConfig): DependentVariabl
       surfaceCoverage: 0,
       timeToInitialRustHours: 0,
       severity: 'None',
-      observation:
-        'No brown rust formed. The iron nail preserved its polished metallic luster. Water (moisture) is an essential condition for rusting; in dry air, iron cannot undergo electrochemical oxidation or hydration (e.g. anhydrous CaCl₂ test).',
-      observationZh:
-        '沒有形成棕色鐵銹。鐵釘保持其金屬光澤。水 (水分) 是鐵銹蝕的必要條件；在完全乾燥無水的空氣中 (例如使用無水氯化鈣 CaCl₂ 乾燥劑)，鐵無法進行電化學氧化與水合反應。',
+      observation: 'No brown rust formed. The iron nail preserved its polished metallic luster.',
+      observationZh: '沒有形成棕色鐵銹，鐵釘保持其金屬光澤。',
     };
   }
 
@@ -24,10 +22,8 @@ export function calculateRustResults(config: ExperimentConfig): DependentVariabl
       surfaceCoverage: 0,
       timeToInitialRustHours: 0,
       severity: 'None',
-      observation:
-        'No brown rust formed. The iron nail preserved its polished metallic luster. Dissolved oxygen is an essential reactant for the electrochemical oxidation of iron (e.g. boiled water with oil barrier test).',
-      observationZh:
-        '沒有形成棕色鐵銹。鐵釘保持其金屬光澤。水中溶解氧是鐵發生電化學氧化的必要反應物 (例如煮沸去氧水加油層隔絕測試)。',
+      observation: 'No brown rust formed. The iron nail preserved its polished metallic luster.',
+      observationZh: '沒有形成棕色鐵銹，鐵釘保持其金屬光澤。',
     };
   }
 
@@ -69,7 +65,7 @@ export function calculateRustResults(config: ExperimentConfig): DependentVariabl
     initialHours = Math.round((80 - (temperature - 25) * 1.0) * 10) / 10;
   }
 
-  // Severity classification & detailed observation
+  // Severity classification & visual observation only
   let severity: DependentVariables['severity'] = 'None';
   let observation = '';
   let observationZh = '';
@@ -77,31 +73,23 @@ export function calculateRustResults(config: ExperimentConfig): DependentVariabl
   if (totalMass === 0) {
     severity = 'None';
     observation = 'No brown rust observed. The metal surface remained completely unchanged.';
-    observationZh = '未觀察到棕色鐵銹。鐵釘金屬表面完全保持原樣。';
+    observationZh = '未觀察到棕色鐵銹，鐵釘金屬表面保持原樣。';
   } else if (totalMass < 10) {
     severity = 'Minimal';
-    observation =
-      'Very faint brown specks of rust. High alkalinity (pH 12) passivated the metal surface with a protective oxide/hydroxide layer, strongly suppressing oxidation.';
-    observationZh =
-      '鐵釘表面僅有極微量棕色銹點。強鹼性環境 (pH 12) 使鐵金屬表面鈍化，形成保護性不溶膜，強烈抑制氧化反應。';
+    observation = 'Very faint brown specks of rust formed on the iron nail surface.';
+    observationZh = '鐵釘表面僅出現極微量棕色銹點。';
   } else if (totalMass < 45) {
     severity = 'Moderate';
-    observation =
-      'Noticeable uniform brown rust coating along the nail shaft. Standard atmospheric oxidation occurred with dissolved oxygen.';
-    observationZh =
-      '鐵釘表面呈現均勻且明顯的棕色鐵銹層。鐵金屬與水及溶解氧發生標準常態電化學氧化。';
+    observation = 'A noticeable uniform brown rust coating formed along the nail shaft.';
+    observationZh = '鐵釘表面形成均勻且明顯的棕色鐵銹層。';
   } else if (totalMass < 90) {
     severity = 'Heavy';
-    observation =
-      'Dense brown rust layer with noticeable flaking brown sediment settling at the bottom. Elevated temperature boosted reaction kinetics.';
-    observationZh =
-      '鐵釘表面覆蓋厚厚的紅棕色鐵銹層，燒杯底部有明顯脫落的棕色鐵銹沉積物。高溫加速了化學反應速率。';
+    observation = 'A dense brown rust layer formed on the nail, with flaking brown sediment settling at the bottom of the beaker.';
+    observationZh = '鐵釘表面覆蓋厚厚的棕色鐵銹層，燒杯底部有明顯脫落的棕色鐵銹沉積物。';
   } else {
     severity = 'Severe';
-    observation =
-      'Extensive dark brown rust crust with heavy flaky brown precipitates and cloudiness. Combination of acidic environment (pH 3) and high thermal energy dramatically accelerated iron oxidation.';
-    observationZh =
-      '鐵釘表面形成大面積深棕色粗糙鐵銹硬殼，並有大量鬆散剝落的紅棕色沉澱物。酸性環境 (pH 3) 與高溫共同極大幅度加快了鐵的氧化與銹蝕速率。';
+    observation = 'An extensive dark brown rust crust formed on the nail, accompanied by heavy flaky brown precipitates and cloudy solution.';
+    observationZh = '鐵釘表面形成大面積深棕色粗糙鐵銹硬殼，並伴隨大量鬆散剝落的棕色沉澱物及混濁液體。';
   }
 
   return {

@@ -104,15 +104,12 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between">
                 <span className="font-semibold text-sm">{t.waterPresent}</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono">
                   H₂O
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-tight">
-                {t.waterPresentDesc}
-              </p>
             </button>
 
             <button
@@ -126,15 +123,12 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between">
                 <span className="font-semibold text-sm">{t.waterAbsent}</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">
                   CaCl₂
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-tight">
-                {t.waterAbsentDesc}
-              </p>
             </button>
           </div>
         </div>
@@ -214,15 +208,12 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between">
                 <span className="font-semibold text-sm">{t.oxygenPresent}</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">
                   O₂
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-tight">
-                {t.oxygenPresentDesc}
-              </p>
             </button>
 
             <button
@@ -236,15 +227,12 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between">
                 <span className="font-semibold text-sm">{t.oxygenAbsent}</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">
                   No O₂
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-tight">
-                {t.oxygenAbsentDesc}
-              </p>
             </button>
           </div>
         </div>
@@ -274,55 +262,6 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
               </>
             )}
           </button>
-        </div>
-
-        {/* Quick Presets for Controlled Experiments */}
-        <div className="border-t border-slate-800 pt-3">
-          <div className="text-[11px] font-semibold text-slate-400 mb-2">
-            {t.quickSetupsLabel}
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <button
-              type="button"
-              disabled={isRunning}
-              onClick={() => onChangeConfig({ temperature: 25, water: 'Present', pH: 7, oxygen: 'Present' })}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors disabled:opacity-50 text-left cursor-pointer"
-            >
-              {t.presetBaseline}
-            </button>
-            <button
-              type="button"
-              disabled={isRunning}
-              onClick={() => onChangeConfig({ temperature: 25, water: 'Not Present', pH: 7, oxygen: 'Present' })}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition-colors disabled:opacity-50 text-left cursor-pointer"
-            >
-              {t.presetDryAir}
-            </button>
-            <button
-              type="button"
-              disabled={isRunning}
-              onClick={() => onChangeConfig({ temperature: 25, water: 'Present', pH: 7, oxygen: 'Not Present' })}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors disabled:opacity-50 text-left cursor-pointer"
-            >
-              {t.presetBoiledWater}
-            </button>
-            <button
-              type="button"
-              disabled={isRunning}
-              onClick={() => onChangeConfig({ temperature: 25, water: 'Present', pH: 3, oxygen: 'Present' })}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition-colors disabled:opacity-50 text-left cursor-pointer"
-            >
-              {t.presetAcidRain}
-            </button>
-            <button
-              type="button"
-              disabled={isRunning}
-              onClick={() => onChangeConfig({ temperature: 45, water: 'Present', pH: 3, oxygen: 'Present' })}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition-colors disabled:opacity-50 text-left cursor-pointer"
-            >
-              {t.presetAccelerated}
-            </button>
-          </div>
         </div>
       </div>
     </div>
