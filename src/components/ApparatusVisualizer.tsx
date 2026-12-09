@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExperimentConfig, DependentVariables } from '../types';
+import { ExperimentConfig, DependentVariables, ThemeMode } from '../types';
 import { Thermometer, Wind, Droplets, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Language, translations } from '../utils/translations';
 
@@ -9,6 +9,7 @@ interface ApparatusVisualizerProps {
   isRunning: boolean;
   simulationDay: number;
   lang?: Language;
+  theme?: ThemeMode;
 }
 
 export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
@@ -17,10 +18,12 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
   isRunning,
   simulationDay,
   lang = 'en',
+  theme = 'dark',
 }) => {
   const { temperature, pH, oxygen, water } = config;
   const t = translations[lang];
   const isZh = lang === 'zh';
+  const isLight = theme === 'light';
 
   // Visual calculations
   const effectiveResult = currentResult;
@@ -37,18 +40,18 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
     : 0;
 
   // Liquid color based on pH
-  let liquidColor = 'rgba(219, 234, 254, 0.55)'; // pH 7 pale blue
+  let liquidColor = isLight ? 'rgba(191, 219, 254, 0.72)' : 'rgba(219, 234, 254, 0.55)'; // pH 7 pale blue
   let liquidLabel = t.liquidNeutral;
-  let liquidBorder = '#93c5fd';
+  let liquidBorder = isLight ? '#3b82f6' : '#93c5fd';
 
   if (pH === 3) {
-    liquidColor = 'rgba(254, 215, 170, 0.65)'; // pH 3 warm amber
+    liquidColor = isLight ? 'rgba(253, 186, 116, 0.72)' : 'rgba(254, 215, 170, 0.65)'; // pH 3 warm amber
     liquidLabel = t.liquidAcidic;
-    liquidBorder = '#fdba74';
+    liquidBorder = isLight ? '#ea580c' : '#fdba74';
   } else if (pH === 12) {
-    liquidColor = 'rgba(233, 213, 255, 0.6)'; // pH 12 pale purple
+    liquidColor = isLight ? 'rgba(216, 180, 254, 0.68)' : 'rgba(233, 213, 255, 0.6)'; // pH 12 pale purple
     liquidLabel = t.liquidAlkaline;
-    liquidBorder = '#d8b4fe';
+    liquidBorder = isLight ? '#9333ea' : '#d8b4fe';
   }
 
   // Rust color shades
@@ -75,34 +78,34 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
   return (
     <div
       id="apparatus-container"
-      className="relative flex flex-col items-center bg-slate-900 text-slate-100 rounded-2xl p-6 shadow-xl border border-slate-800 overflow-hidden"
+      className="relative flex flex-col items-center bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl p-6 shadow-sm dark:shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors duration-200"
     >
       {/* Background ambient lighting */}
       <div
         className="absolute inset-0 pointer-events-none transition-opacity duration-700"
         style={{
           background: `radial-gradient(circle at 50% 85%, rgba(239, 68, 68, ${
-            heatIntensity * 0.25
+            heatIntensity * (isLight ? 0.14 : 0.25)
           }), transparent 70%)`,
         }}
       />
 
       {/* Header status bar */}
-      <div className="w-full flex items-center justify-between z-10 mb-4 border-b border-slate-800 pb-3">
+      <div className="w-full flex items-center justify-between z-10 mb-4 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <h3 className="font-semibold text-sm tracking-wide text-slate-200 uppercase">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+          <h3 className="font-semibold text-sm tracking-wide text-slate-800 dark:text-slate-200 uppercase">
             {t.reactionChamberTitle}
           </h3>
         </div>
         <div className="flex items-center gap-3 text-xs">
           {isRunning ? (
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-medium border border-amber-500/30 flex items-center gap-1.5 animate-pulse">
+            <span className="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-medium border border-amber-300 dark:border-amber-500/30 flex items-center gap-1.5 animate-pulse">
               <Sparkles className="w-3.5 h-3.5" />
               {t.simulatingDayOf(simulationDay)}
             </span>
           ) : (
-            <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-medium border border-slate-700">
+            <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium border border-slate-200 dark:border-slate-700">
               {t.observationPeriod}
             </span>
           )}
@@ -110,18 +113,24 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
       </div>
 
       {/* Main SVG/Visual Setup */}
-      <div className="relative w-full max-w-[420px] h-[340px] flex items-center justify-center my-2 select-none">
+      <div
+        className={`relative w-full max-w-[420px] h-[340px] flex items-center justify-center my-2 select-none rounded-2xl transition-colors duration-200 ${
+          isLight
+            ? 'bg-gradient-to-b from-slate-50 via-white to-slate-100/90 border border-slate-200/80'
+            : ''
+        }`}
+      >
         <svg
           viewBox="0 0 400 340"
-          className="w-full h-full drop-shadow-2xl overflow-visible"
+          className={`w-full h-full overflow-visible ${isLight ? 'drop-shadow-md' : 'drop-shadow-2xl'}`}
         >
           <defs>
             {/* Glass gradient */}
             <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.4" />
-              <stop offset="15%" stopColor="#ffffff" stopOpacity="0.1" />
-              <stop offset="85%" stopColor="#ffffff" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.3" />
+              <stop offset="0%" stopColor={isLight ? '#bae6fd' : '#ffffff'} stopOpacity={isLight ? '0.45' : '0.4'} />
+              <stop offset="15%" stopColor="#ffffff" stopOpacity={isLight ? '0.3' : '0.1'} />
+              <stop offset="85%" stopColor={isLight ? '#e0f2fe' : '#ffffff'} stopOpacity={isLight ? '0.2' : '0.05'} />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity={isLight ? '0.35' : '0.3'} />
             </linearGradient>
 
             {/* Steel nail gradient */}
@@ -156,8 +165,8 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               width="200"
               height="18"
               rx="6"
-              fill="#1e293b"
-              stroke="#334155"
+              fill={isLight ? '#e2e8f0' : '#1e293b'}
+              stroke={isLight ? '#94a3b8' : '#334155'}
               strokeWidth="1.5"
             />
             {/* Heating coil slots glowing with temperature */}
@@ -166,7 +175,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               y1="9"
               x2="175"
               y2="9"
-              stroke={temperature > 30 ? '#ef4444' : '#475569'}
+              stroke={temperature > 30 ? '#ef4444' : isLight ? '#94a3b8' : '#475569'}
               strokeWidth="4"
               strokeDasharray="6,4"
               strokeLinecap="round"
@@ -177,7 +186,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 x="100"
                 y="-4"
                 textAnchor="middle"
-                fill="#f87171"
+                fill={isLight ? '#dc2626' : '#f87171'}
                 fontSize="8"
                 fontWeight="bold"
                 fontFamily="sans-serif"
@@ -194,7 +203,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
             <path
               d="M 115 110 L 122 110 L 122 270 Q 122 282 134 282 L 266 282 Q 278 282 278 270 L 278 110 L 285 110"
               fill="none"
-              stroke="#64748b"
+              stroke={isLight ? '#475569' : '#64748b'}
               strokeWidth="3.5"
               strokeLinecap="round"
             />
@@ -202,15 +211,15 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
             <path
               d="M 122 110 L 122 270 Q 122 282 134 282 L 266 282 Q 278 282 278 270 L 278 110 Z"
               fill="url(#glassGrad)"
-              opacity="0.25"
+              opacity={isLight ? '0.45' : '0.25'}
             />
 
             {/* Volume graduation lines */}
-            <line x1="124" y1="150" x2="140" y2="150" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.7" />
-            <text x="145" y="153" fill="#94a3b8" fontSize="8" fontFamily="monospace">200ml</text>
-            <line x1="124" y1="185" x2="135" y2="185" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.5" />
-            <line x1="124" y1="215" x2="140" y2="215" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.7" />
-            <text x="145" y="218" fill="#94a3b8" fontSize="8" fontFamily="monospace">100ml</text>
+            <line x1="124" y1="150" x2="140" y2="150" stroke={isLight ? '#64748b' : '#94a3b8'} strokeWidth="1" strokeOpacity="0.75" />
+            <text x="145" y="153" fill={isLight ? '#475569' : '#94a3b8'} fontSize="8" fontFamily="monospace">200ml</text>
+            <line x1="124" y1="185" x2="135" y2="185" stroke={isLight ? '#64748b' : '#94a3b8'} strokeWidth="1" strokeOpacity="0.55" />
+            <line x1="124" y1="215" x2="140" y2="215" stroke={isLight ? '#64748b' : '#94a3b8'} strokeWidth="1" strokeOpacity="0.75" />
+            <text x="145" y="218" fill={isLight ? '#475569' : '#94a3b8'} fontSize="8" fontFamily="monospace">100ml</text>
           </g>
 
           {/* 3. Water & Aqueous Environment Setup */}
@@ -240,25 +249,35 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               {/* Anhydrous Calcium Chloride (CaCl2) Bed at bottom */}
               <g id="cacl2-bed">
                 {/* Cotton wool cushion */}
-                <ellipse cx="200" cy="272" rx="68" ry="7" fill="#e2e8f0" opacity="0.3" />
+                <ellipse cx="200" cy="272" rx="68" ry="7" fill={isLight ? '#cbd5e1' : '#e2e8f0'} opacity={isLight ? '0.6' : '0.3'} />
                 {/* Granules of anhydrous CaCl2 */}
-                <circle cx="145" cy="273" r="3.5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="158" cy="271" r="3" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="170" cy="274" r="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="184" cy="272" r="3.5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="198" cy="274" r="4.5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="212" cy="271" r="3.5" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="226" cy="273" r="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="240" cy="272" r="3.5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
-                <circle cx="253" cy="274" r="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="0.5" />
+                <circle cx="145" cy="273" r="3.5" fill="#f8fafc" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="158" cy="271" r="3" fill="#f1f5f9" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="170" cy="274" r="4" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="184" cy="272" r="3.5" fill="#f8fafc" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="198" cy="274" r="4.5" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="212" cy="271" r="3.5" fill="#f1f5f9" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="226" cy="273" r="4" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="240" cy="272" r="3.5" fill="#f8fafc" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
+                <circle cx="253" cy="274" r="3" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
 
                 {/* Desiccant label */}
-                <rect x="130" y="248" width="140" height="15" rx="4" fill="#090d16" fillOpacity="0.8" />
+                <rect
+                  x="130"
+                  y="248"
+                  width="140"
+                  height="15"
+                  rx="4"
+                  fill={isLight ? '#f1f5f9' : '#090d16'}
+                  fillOpacity={isLight ? '0.95' : '0.8'}
+                  stroke={isLight ? '#cbd5e1' : 'none'}
+                  strokeWidth={isLight ? '0.8' : '0'}
+                />
                 <text
                   x="200"
                   y="259"
                   textAnchor="middle"
-                  fill="#94a3b8"
+                  fill={isLight ? '#334155' : '#94a3b8'}
                   fontSize="7.5"
                   fontWeight="bold"
                   fontFamily="sans-serif"
@@ -335,12 +354,12 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               ) : (
                 /* Bubbles in liquid */
                 <g id="aerated-bubbles-liquid">
-                  <circle cx="160" cy="210" r="3.5" fill="#bae6fd" opacity="0.75" />
-                  <circle cx="155" cy="180" r="2.5" fill="#bae6fd" opacity="0.6" />
-                  <circle cx="240" cy="230" r="3" fill="#bae6fd" opacity="0.7" />
-                  <circle cx="245" cy="195" r="4" fill="#bae6fd" opacity="0.65" />
-                  <circle cx="180" cy="250" r="2" fill="#bae6fd" opacity="0.7" />
-                  <circle cx="215" cy="160" r="3" fill="#bae6fd" opacity="0.8" />
+                  <circle cx="160" cy="210" r="3.5" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.8" />
+                  <circle cx="155" cy="180" r="2.5" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.75" />
+                  <circle cx="240" cy="230" r="3" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.8" />
+                  <circle cx="245" cy="195" r="4" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.75" />
+                  <circle cx="180" cy="250" r="2" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.8" />
+                  <circle cx="215" cy="160" r="3" fill={isLight ? '#e0f2fe' : '#bae6fd'} stroke={isLight ? '#0284c7' : 'none'} strokeWidth={isLight ? '0.8' : '0'} opacity="0.85" />
                 </g>
               )}
             </g>
@@ -430,7 +449,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
 
           {/* 8. Digital Thermometer inserted into beaker */}
           <g id="thermometer-probe" transform="translate(145, 50)">
-            <rect x="0" y="0" width="8" height="150" rx="4" fill="#e2e8f0" stroke="#94a3b8" />
+            <rect x="0" y="0" width="8" height="150" rx="4" fill={isLight ? '#f8fafc' : '#e2e8f0'} stroke={isLight ? '#64748b' : '#94a3b8'} />
             <rect
               x="2"
               y="50"
@@ -441,7 +460,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               className="transition-all duration-300"
             />
             {/* Top digital display head */}
-            <rect x="-12" y="-18" width="32" height="20" rx="4" fill="#0f172a" stroke="#475569" />
+            <rect x="-12" y="-18" width="32" height="20" rx="4" fill="#0f172a" stroke={isLight ? '#334155' : '#475569'} />
             <text
               x="4"
               y="-4"
@@ -464,8 +483,8 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 width="230"
                 height="20"
                 rx="10"
-                fill="#090d16"
-                fillOpacity="0.94"
+                fill={isLight ? '#fffbeb' : '#090d16'}
+                fillOpacity={isLight ? '0.98' : '0.94'}
                 stroke="#d97706"
                 strokeWidth="1.2"
                 strokeOpacity="0.8"
@@ -474,7 +493,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 x="200"
                 y="25.5"
                 textAnchor="middle"
-                fill="#fbbf24"
+                fill={isLight ? '#b45309' : '#fbbf24'}
                 fontSize="9"
                 fontFamily="sans-serif"
                 fontWeight="700"
@@ -490,8 +509,8 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 width="210"
                 height="20"
                 rx="10"
-                fill="#090d16"
-                fillOpacity="0.94"
+                fill={isLight ? '#f0f9ff' : '#090d16'}
+                fillOpacity={isLight ? '0.98' : '0.94'}
                 stroke="#0284c7"
                 strokeWidth="1.2"
                 strokeOpacity="0.8"
@@ -500,7 +519,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 x="200"
                 y="25.5"
                 textAnchor="middle"
-                fill="#38bdf8"
+                fill={isLight ? '#0369a1' : '#38bdf8'}
                 fontSize="9"
                 fontFamily="sans-serif"
                 fontWeight="700"
@@ -516,8 +535,8 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 width="210"
                 height="20"
                 rx="10"
-                fill="#090d16"
-                fillOpacity="0.94"
+                fill={isLight ? '#f1f5f9' : '#090d16'}
+                fillOpacity={isLight ? '0.98' : '0.94'}
                 stroke="#64748b"
                 strokeWidth="1.2"
                 strokeOpacity="0.8"
@@ -526,7 +545,7 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 x="200"
                 y="25.5"
                 textAnchor="middle"
-                fill="#94a3b8"
+                fill={isLight ? '#334155' : '#94a3b8'}
                 fontSize="9"
                 fontFamily="sans-serif"
                 fontWeight="700"
@@ -540,38 +559,38 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
 
       {/* Real-time Metric Readout Cards */}
       <div className="w-full grid grid-cols-2 gap-3 mt-2 z-10">
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700/70 text-center flex flex-col items-center justify-center">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400 mb-1">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+        <div className="bg-slate-50 dark:bg-slate-800/90 rounded-xl p-3 border border-slate-200 dark:border-slate-700/70 text-center flex flex-col items-center justify-center transition-colors duration-200">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />
             <span>{t.rustRateLabel}</span>
           </div>
-          <span className="text-xl font-bold text-amber-400">
+          <span className="text-xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
             {effectiveResult ? effectiveResult.rustRate.toFixed(2) : '0.00'}{' '}
-            <span className="text-xs font-normal text-slate-400">{t.mgPerDayUnit}</span>
+            <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{t.mgPerDayUnit}</span>
           </span>
         </div>
 
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700/70 text-center flex flex-col items-center justify-center">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400 mb-1">
-            <Droplets className="w-4 h-4 text-blue-400" />
+        <div className="bg-slate-50 dark:bg-slate-800/90 rounded-xl p-3 border border-slate-200 dark:border-slate-700/70 text-center flex flex-col items-center justify-center transition-colors duration-200">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+            <Droplets className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             <span>{t.rustMassLabel}</span>
           </div>
-          <span className="text-xl font-bold text-slate-100">
+          <span className="text-xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {currentMass.toFixed(1)}{' '}
-            <span className="text-xs font-normal text-slate-400">{t.mgUnit}</span>
+            <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{t.mgUnit}</span>
           </span>
         </div>
       </div>
 
       {/* Observation Banner */}
       {effectiveResult && !isRunning && (
-        <div className="w-full mt-3 p-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-slate-300 flex items-start gap-2">
-          <CheckCircle2 className="w-4 h-4 text-sky-400 mt-0.5 shrink-0" />
+        <div className="w-full mt-3 p-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2 transition-colors duration-200">
+          <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 mt-0.5 shrink-0" />
           <div>
-            <strong className="text-slate-100 font-semibold">
+            <strong className="text-slate-900 dark:text-slate-100 font-semibold">
               {isZh ? `實驗觀察 (${localizedSeverity})：` : `Trial Observation (${localizedSeverity} Rust): `}
             </strong>
-            <span className="text-amber-300 font-medium leading-relaxed">
+            <span className="text-amber-700 dark:text-amber-300 font-medium leading-relaxed">
               {isZh && effectiveResult.observationZh ? effectiveResult.observationZh : effectiveResult.observation}
             </span>
           </div>

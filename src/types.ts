@@ -1,4 +1,5 @@
 export type Language = 'en' | 'zh';
+export type ThemeMode = 'dark' | 'light';
 export type WaterPresence = 'Present' | 'Not Present';
 export type OxygenPresence = 'Present' | 'Not Present';
 export type PHValue = 3 | 7 | 12;

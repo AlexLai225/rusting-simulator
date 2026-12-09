@@ -8,6 +8,10 @@ export interface TranslationDictionary {
   versionBadge: string;
   scientificGuide: string;
   switchLangText: string;
+  themeLightLabel: string;
+  themeDarkLabel: string;
+  switchToLightTitle: string;
+  switchToDarkTitle: string;
 
   // Overview Card
   overviewTitle: string;
@@ -156,6 +160,10 @@ export const translations: Record<Language, TranslationDictionary> = {
     versionBadge: 'v2.4 SIMULATION',
     scientificGuide: 'Scientific Guide',
     switchLangText: '繁體中文',
+    themeLightLabel: 'Light Mode',
+    themeDarkLabel: 'Dark Mode',
+    switchToLightTitle: 'Switch to Light Mode',
+    switchToDarkTitle: 'Switch to Dark Mode',
 
     overviewTitle: 'How do environmental variables influence the rate of iron rusting?',
     independentVarsLabel: 'Independent Variables:',
@@ -294,6 +302,10 @@ export const translations: Record<Language, TranslationDictionary> = {
     versionBadge: 'v2.4 實驗模擬',
     scientificGuide: '科學指南',
     switchLangText: 'English',
+    themeLightLabel: '淺色模式',
+    themeDarkLabel: '深色模式',
+    switchToLightTitle: '切換至淺色模式',
+    switchToDarkTitle: '切換至深色模式',
 
     overviewTitle: '環境因素如何影響鐵的銹蝕速率？',
     independentVarsLabel: '自變量 (獨立變量)：',
