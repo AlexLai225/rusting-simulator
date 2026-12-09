@@ -312,17 +312,27 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 <g id="deoxygenated-barrier">
                   {/* Rubber stopper seal */}
                   <polygon
-                    points="115,70 285,70 270,95 130,95"
+                    points="112,92 288,92 288,110 278,110 275,121 125,121 122,110 112,110"
                     fill="#1e293b"
-                    stroke="#0f172a"
+                    stroke={isLight ? '#0f172a' : '#475569'}
                     strokeWidth="2"
+                    strokeLinejoin="round"
                   />
-                  <rect x="180" y="55" width="40" height="15" rx="3" fill="#334155" />
+                  <rect
+                    x="176"
+                    y="80"
+                    width="48"
+                    height="12"
+                    rx="3"
+                    fill="#334155"
+                    stroke={isLight ? '#0f172a' : '#475569'}
+                    strokeWidth="1.5"
+                  />
                   <text
                     x="200"
-                    y="85"
+                    y="105"
                     textAnchor="middle"
-                    fill="#cbd5e1"
+                    fill="#e2e8f0"
                     fontSize="9"
                     fontWeight="bold"
                     fontFamily="sans-serif"
