@@ -228,23 +228,22 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
             <g id="dry-desiccant-chamber">
               {/* Rubber stopper seal */}
               <polygon
-                points="115,70 285,70 270,95 130,95"
+                points="112,92 288,92 288,110 278,110 275,121 125,121 122,110 112,110"
                 fill="#1e293b"
-                stroke="#0f172a"
+                stroke={isLight ? '#0f172a' : '#475569'}
                 strokeWidth="2"
+                strokeLinejoin="round"
               />
-              <rect x="180" y="55" width="40" height="15" rx="3" fill="#334155" />
-              <text
-                x="200"
-                y="85"
-                textAnchor="middle"
-                fill="#cbd5e1"
-                fontSize="9"
-                fontWeight="bold"
-                fontFamily="sans-serif"
-              >
-                {isZh ? '密閉乾燥反應室' : 'SEALED DRY CHAMBER'}
-              </text>
+              <rect
+                x="176"
+                y="80"
+                width="48"
+                height="12"
+                rx="3"
+                fill="#334155"
+                stroke={isLight ? '#0f172a' : '#475569'}
+                strokeWidth="1.5"
+              />
 
               {/* Anhydrous Calcium Chloride (CaCl2) Bed at bottom */}
               <g id="cacl2-bed">
@@ -260,30 +259,6 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                 <circle cx="226" cy="273" r="4" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
                 <circle cx="240" cy="272" r="3.5" fill="#f8fafc" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
                 <circle cx="253" cy="274" r="3" fill="#ffffff" stroke={isLight ? '#94a3b8' : '#cbd5e1'} strokeWidth="0.7" />
-
-                {/* Desiccant label */}
-                <rect
-                  x="130"
-                  y="248"
-                  width="140"
-                  height="15"
-                  rx="4"
-                  fill={isLight ? '#f1f5f9' : '#090d16'}
-                  fillOpacity={isLight ? '0.95' : '0.8'}
-                  stroke={isLight ? '#cbd5e1' : 'none'}
-                  strokeWidth={isLight ? '0.8' : '0'}
-                />
-                <text
-                  x="200"
-                  y="259"
-                  textAnchor="middle"
-                  fill={isLight ? '#334155' : '#94a3b8'}
-                  fontSize="7.5"
-                  fontWeight="bold"
-                  fontFamily="sans-serif"
-                >
-                  {isZh ? '無水氯化鈣乾燥劑 (吸除水氣)' : 'Anhydrous CaCl₂ (Dry Air Desiccant)'}
-                </text>
               </g>
             </g>
           ) : (
@@ -328,17 +303,6 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                     stroke={isLight ? '#0f172a' : '#475569'}
                     strokeWidth="1.5"
                   />
-                  <text
-                    x="200"
-                    y="105"
-                    textAnchor="middle"
-                    fill="#e2e8f0"
-                    fontSize="9"
-                    fontWeight="bold"
-                    fontFamily="sans-serif"
-                  >
-                    {isZh ? '密閉氣密膠塞' : 'AIRTIGHT SEAL'}
-                  </text>
 
                   {/* Floating mineral oil barrier */}
                   <rect
@@ -347,19 +311,8 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
                     width="156"
                     height="12"
                     fill="#eab308"
-                    opacity="0.8"
+                    opacity="0.82"
                   />
-                  <text
-                    x="200"
-                    y="133"
-                    textAnchor="middle"
-                    fill="#713f12"
-                    fontSize="8"
-                    fontWeight="bold"
-                    fontFamily="sans-serif"
-                  >
-                    {isZh ? '礦物油隔絕層 (阻隔空氣與氧氣)' : 'Mineral Oil Barrier (No O₂)'}
-                  </text>
                 </g>
               ) : (
                 /* Bubbles in liquid */
@@ -564,6 +517,84 @@ export const ApparatusVisualizer: React.FC<ApparatusVisualizerProps> = ({
               </text>
             </g>
           )}
+
+          {/* 10. Foreground Chamber Labels (very top layer of diagram) */}
+          {water === 'Not Present' ? (
+            <g id="dry-chamber-foreground-labels">
+              <text
+                x={isZh ? 206 : 216}
+                y="105"
+                textAnchor="middle"
+                fill="#f8fafc"
+                fontSize="8.5"
+                fontWeight="bold"
+                fontFamily="sans-serif"
+              >
+                {isZh ? '密閉乾燥反應室' : 'SEALED DRY CHAMBER'}
+              </text>
+
+              <rect
+                x="124"
+                y="248"
+                width="152"
+                height="15"
+                rx="4"
+                fill={isLight ? '#f8fafc' : '#0f172a'}
+                fillOpacity="0.96"
+                stroke={isLight ? '#94a3b8' : '#334155'}
+                strokeWidth="0.9"
+              />
+              <text
+                x="200"
+                y="258.5"
+                textAnchor="middle"
+                fill={isLight ? '#1e293b' : '#e2e8f0'}
+                fontSize="7.5"
+                fontWeight="bold"
+                fontFamily="sans-serif"
+              >
+                {isZh ? '無水氯化鈣乾燥劑 (吸除水氣)' : 'Anhydrous CaCl₂ (Dry Air Desiccant)'}
+              </text>
+            </g>
+          ) : oxygen === 'Not Present' ? (
+            <g id="deoxygenated-foreground-labels">
+              <text
+                x={isZh ? 204 : 210}
+                y="105"
+                textAnchor="middle"
+                fill="#f8fafc"
+                fontSize="9"
+                fontWeight="bold"
+                fontFamily="sans-serif"
+              >
+                {isZh ? '密閉氣密膠塞' : 'AIRTIGHT SEAL'}
+              </text>
+
+              <rect
+                x="128"
+                y="123"
+                width="144"
+                height="14"
+                rx="4"
+                fill="#fef08a"
+                fillOpacity="0.35"
+                stroke="#ca8a04"
+                strokeWidth="0.8"
+                strokeOpacity="0.45"
+              />
+              <text
+                x="200"
+                y="132.5"
+                textAnchor="middle"
+                fill="#451a03"
+                fontSize="8"
+                fontWeight="bold"
+                fontFamily="sans-serif"
+              >
+                {isZh ? '礦物油隔絕層 (阻隔空氣與氧氣)' : 'Mineral Oil Barrier (No O₂)'}
+              </text>
+            </g>
+          ) : null}
         </svg>
       </div>
 
