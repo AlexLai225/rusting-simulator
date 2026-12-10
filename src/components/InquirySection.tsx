@@ -339,7 +339,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                     setReactantsConditions(e.target.value);
                     if (submissionResult?.submitted) setSubmissionResult(null);
                   }}
-                  placeholder={isZh ? '例如：氧氣 (空氣) 與水' : 'e.g., Oxygen and Water'}
+                  placeholder={isZh ? '請輸入你的答案...' : 'Enter your answer...'}
                   className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500 dark:focus:ring-cyan-400 transition-all font-medium"
                 />
               </div>
